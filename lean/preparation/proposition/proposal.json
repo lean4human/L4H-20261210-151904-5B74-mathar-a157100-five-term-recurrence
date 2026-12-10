@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(x)$ be the ordinary generating function of the Catalan numbers (OEIS A000108). Define\n\n$$A(x)=(1+x)C\\bigl(x(1-x^2)\\bigr),\\qquad a_n=[x^n]A(x).$$",
+      "id": "catalan-transform-and-coefficient",
+      "lean_fragment": "  let A : PowerSeries ℚ :=\n    (1 + X) * subst (X * (1 - X ^ 2))\n      (PowerSeries.catalanSeries.map (Nat.castRingHom ℚ))\n  let a (n : ℕ) : ℚ := coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work with formal power series over $\\mathbb{Q}$ and index the coefficients from zero.",
+      "id": "rational-series-and-zero-based-index",
+      "lean_fragment": "  let A : PowerSeries ℚ :=\n    (1 + X) * subst (X * (1 - X ^ 2))\n      (PowerSeries.catalanSeries.map (Nat.castRingHom ℚ))\n  let a (n : ℕ) : ℚ := coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured the following identity. Does it hold for every natural number $n\\ge 4$?",
+      "id": "all-natural-indices-from-four",
+      "lean_fragment": "  ∀ n : ℕ, 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(n+1)a_n+(-5n+1)a_{n-1}+2(2n-1)a_{n-2}\n{}+2(2n-7)a_{n-3}+2(-2n+7)a_{n-4}=0.$$",
+      "id": "five-term-equality",
+      "lean_fragment": "    ((n : ℚ) + 1) * a n + (-5 * (n : ℚ) + 1) * a (n - 1) +\n      2 * (2 * (n : ℚ) - 1) * a (n - 2) +\n      2 * (2 * (n : ℚ) - 7) * a (n - 3) +\n      2 * (-2 * (n : ℚ) + 7) * a (n - 4) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-747a13677b4895abd0d5635def8b9fb9fc192932",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the Catalan transform over rational formal power series and asks for the exact five-term equality at every natural index from four onward.",
+      "credit": "Paul Barry is credited for the A157100 entry. R. J. Mathar proposed its five-term recurrence on 5 February 2015. The cited Trureturing theorem supplies a later Lean proof for the complete target.",
+      "motivation": "The generating function defines the sequence directly. A recurrence with polynomial coefficients would let each later term be computed from the preceding four.",
+      "statement": "Let $C(x)$ be the ordinary generating function of the Catalan numbers (OEIS A000108). Define\n\n$$A(x)=(1+x)C\\bigl(x(1-x^2)\\bigr),\\qquad a_n=[x^n]A(x).$$\n\nMathar conjectured the following identity. Does it hold for every natural number $n\\ge 4$?\n\n$$(n+1)a_n+(-5n+1)a_{n-1}+2(2n-1)a_{n-2}\n{}+2(2n-7)a_{n-3}+2(-2n+7)a_{n-4}=0.$$",
+      "title": "Mathar’s five-term recurrence conjecture for OEIS A157100"
+    },
+    "zh": {
+      "contribution": "形式化命题在有理数形式幂级数中固定卡特兰变换，要求原文的五项等式对从四起的每个自然数下标成立。",
+      "credit": "OEIS A157100 的数列条目署名 Paul Barry。R. J. Mathar 于 2015 年 2 月 5 日提出五项递推猜想。所引 Trureturing 声明给出了完整目标的 Lean 证明。",
+      "motivation": "生成函数直接定义了数列。若这条多项式系数的五项递推成立，就可以从前四项逐项求出后续各项。",
+      "statement": "设 $C(x)$ 为卡特兰数列（OEIS A000108）的普通生成函数，定义\n\n$$A(x)=(1+x)C\\bigl(x(1-x^2)\\bigr),\\qquad a_n=[x^n]A(x).$$\n\nMathar 提出了下列恒等式。它是否对每个满足 $n\\ge 4$ 的自然数 $n$ 成立？\n\n$$(n+1)a_n+(-5n+1)a_{n-1}+2(2n-1)a_{n-2}\n{}+2(2n-7)a_{n-3}+2(-2n+7)a_{n-4}=0.$$",
+      "title": "Mathar 关于 OEIS A157100 的五项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151904-5B74-mathar-a157100-five-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n = 4 the five indices run from four through zero. At smaller natural indices the fourth lag is negative in the original convention.",
+    "correspondence": {
+      "conclusion": "At every natural index at least four, the five terms with the coefficients and lags printed in FORMULA have sum zero.",
+      "correspondence": "Lean maps the Catalan coefficients into the rationals, performs the displayed substitution and extracts coefficients. Its quantified equality preserves all five multipliers and lags.",
+      "definitions": "The Catalan numbers are those of A000108. The fixed series is (1+x) times the Catalan series composed with x(1-x^2). Each a_n is the coefficient of degree n.",
+      "hypotheses": "The sequence starts at index zero and scalars are rational. Requiring all five subscripts n through n-4 to be valid resolves the implicit onset.",
+      "reviewer": "site-review-Mttl5qlgDpPc0P7qnoG_mJd5vI2gwramiHaZu-VcKWw",
+      "scope": "The target covers Mathar’s single conjecture in A157100. The same entry separately asserts a binomial sum, a Hankel transform property and an A025262 relation.",
+      "source_statement": "OEIS A157100 FORMULA gives the generating function in its first item and Mathar’s conjectured equality in its third item. OFFSET gives the zero-based index convention."
+    },
+    "dependencies": "Mathlib supplies the Catalan series, rational coefficient map, substitution and extraction. The separate proof citation uses the fixed Trureturing result.",
+    "domains": "The formal series and scalar arithmetic are over the rationals. All quantified and lagged coefficient indices are natural numbers.",
+    "nonvacuity": "The fixed Catalan transform defines every required coefficient. The domain admits n = 4 and all later indices without any assumption on those values.",
+    "preparer": "site-publication-747a13677b4895abd0d5635def8b9fb9fc192932",
+    "reviewer": "site-review-Mttl5qlgDpPc0P7qnoG_mJd5vI2gwramiHaZu-VcKWw",
+    "source_sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8",
+    "target_digest": "27c9188d358dfead9e536d01c969495b4274503397909ca3ab4ca8a7b1fe5e36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "A157100, FORMULA, the line beginning “Conjecture” and signed by R. J. Mathar on 5 February 2015. The generating function is in the first FORMULA item and OFFSET is 0,2.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry is credited for the sequence entry. R. J. Mathar proposed the five-term recurrence on 5 February 2015. Trureturing’s cited Lean theorem proves it for every natural $n\\ge 4$.",
+    "revision": "747a13677b4895abd0d5635def8b9fb9fc192932",
+    "sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8"
+  },
+  "source_digest": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8",
+  "sources": {
+    "README.md": {
+      "sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let A : PowerSeries ℚ :=\n    (1 + X) * subst (X * (1 - X ^ 2))\n      (PowerSeries.catalanSeries.map (Nat.castRingHom ℚ))\n  let a (n : ℕ) : ℚ := coeff n A\n  ∀ n : ℕ, 4 ≤ n →\n    ((n : ℚ) + 1) * a n + (-5 * (n : ℚ) + 1) * a (n - 1) +\n      2 * (2 * (n : ℚ) - 1) * a (n - 2) +\n      2 * (2 * (n : ℚ) - 7) * a (n - 3) +\n      2 * (-2 * (n : ℚ) + 7) * a (n - 4) = 0\n",
+    "state": "preparing",
+    "target_digest": "27c9188d358dfead9e536d01c969495b4274503397909ca3ab4ca8a7b1fe5e36"
+  },
+  "target_id": "proposition"
+}
