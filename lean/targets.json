@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151904-5B74-mathar-a157100-five-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C(x)$ be the ordinary generating function of the Catalan numbers (OEIS A000108). Define\n\n$$A(x)=(1+x)C\\bigl(x(1-x^2)\\bigr),\\qquad a_n=[x^n]A(x).$$\n\nMathar conjectured the following identity. Does it hold for every natural number $n\\ge 4$?\n\n$$(n+1)a_n+(-5n+1)a_{n-1}+2(2n-1)a_{n-2}\n{}+2(2n-7)a_{n-3}+2(-2n+7)a_{n-4}=0.$$",
+          "title": "Mathar’s five-term recurrence conjecture for OEIS A157100",
+          "value": "The identity gives a linear recurrence with polynomial coefficients for the Catalan transform. It determines each later term from the preceding four terms."
+        },
+        "zh": {
+          "statement": "设 $C(x)$ 为卡特兰数列（OEIS A000108）的普通生成函数，定义\n\n$$A(x)=(1+x)C\\bigl(x(1-x^2)\\bigr),\\qquad a_n=[x^n]A(x).$$\n\nMathar 提出了下列恒等式。它是否对每个满足 $n\\ge 4$ 的自然数 $n$ 成立？\n\n$$(n+1)a_n+(-5n+1)a_{n-1}+2(2n-1)a_{n-2}\n{}+2(2n-7)a_{n-3}+2(-2n+7)a_{n-4}=0.$$",
+          "title": "Mathar 关于 OEIS A157100 的五项递推猜想",
+          "value": "该恒等式给出卡特兰变换满足的多项式系数线性递推。给定前四项后，可由它逐项求出后续各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "A157100, FORMULA, the line beginning “Conjecture” and signed by R. J. Mathar on 5 February 2015. The generating function is in the first FORMULA item and OFFSET is 0,2.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry is credited for the sequence entry. R. J. Mathar proposed the five-term recurrence on 5 February 2015. Trureturing’s cited Lean theorem proves it for every natural $n\\ge 4$.",
+        "revision": "747a13677b4895abd0d5635def8b9fb9fc192932",
+        "sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8"
+      },
+      "state": "preparing",
+      "target_digest": "27c9188d358dfead9e536d01c969495b4274503397909ca3ab4ca8a7b1fe5e36"
+    }
+  }
 }
