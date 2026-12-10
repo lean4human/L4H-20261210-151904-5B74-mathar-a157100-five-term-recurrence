@@ -24,6 +24,30 @@
           "value": "该恒等式给出卡特兰变换满足的多项式系数线性递推。给定前四项后，可由它逐项求出后续各项。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 4 the five indices run from four through zero. At smaller natural indices the fourth lag is negative in the original convention.",
+        "correspondence": {
+          "conclusion": "At every natural index at least four, the five terms with the coefficients and lags printed in FORMULA have sum zero.",
+          "correspondence": "Lean maps the Catalan coefficients into the rationals, performs the displayed substitution and extracts coefficients. Its quantified equality preserves all five multipliers and lags.",
+          "definitions": "The Catalan numbers are those of A000108. The fixed series is (1+x) times the Catalan series composed with x(1-x^2). Each a_n is the coefficient of degree n.",
+          "hypotheses": "The sequence starts at index zero and scalars are rational. Requiring all five subscripts n through n-4 to be valid resolves the implicit onset.",
+          "reviewer": "site-review-Mttl5qlgDpPc0P7qnoG_mJd5vI2gwramiHaZu-VcKWw",
+          "scope": "The target covers Mathar’s single conjecture in A157100. The same entry separately asserts a binomial sum, a Hankel transform property and an A025262 relation.",
+          "source_statement": "OEIS A157100 FORMULA gives the generating function in its first item and Mathar’s conjectured equality in its third item. OFFSET gives the zero-based index convention."
+        },
+        "dependencies": "Mathlib supplies the Catalan series, rational coefficient map, substitution and extraction. The separate proof citation uses the fixed Trureturing result.",
+        "domains": "The formal series and scalar arithmetic are over the rationals. All quantified and lagged coefficient indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "16039092afb5da6c07a3a6886239be54c92ea8a44ce28a577a0665779ee8edc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5177bc582941c8d20a6db7a7f5858cc298b7bf6cfa51a965b42d20eead16e4fc"
+        },
+        "nonvacuity": "The fixed Catalan transform defines every required coefficient. The domain admits n = 4 and all later indices without any assumption on those values.",
+        "preparer": "site-publication-747a13677b4895abd0d5635def8b9fb9fc192932",
+        "reviewer": "site-review-Mttl5qlgDpPc0P7qnoG_mJd5vI2gwramiHaZu-VcKWw",
+        "source_sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8",
+        "target_digest": "27c9188d358dfead9e536d01c969495b4274503397909ca3ab4ca8a7b1fe5e36"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "747a13677b4895abd0d5635def8b9fb9fc192932",
         "sha256": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27c9188d358dfead9e536d01c969495b4274503397909ca3ab4ca8a7b1fe5e36"
     }
   }

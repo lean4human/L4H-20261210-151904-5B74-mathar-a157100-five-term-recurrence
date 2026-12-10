@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the Catalan constant coefficient is one. The first recurrence instance uses the constant term of A at lag four.",
+      "clause": "catalan-transform-and-coefficient",
+      "conclusion": "Each a_n is obtained by extracting the coefficient of x^n from the fixed transformed series.",
+      "definitions": "Mathlib’s catalanSeries is the ordinary A000108 series. The rational map, composition with x(1-x^2) and factor (1+x) specify the source transform.",
+      "dependencies": "Mathlib supplies catalanSeries, map, subst and coeff. These definitions do not assume the conjectured recurrence.",
+      "hypotheses": "The composition argument has zero constant coefficient, so formal composition over the rationals is well defined.",
+      "nonvacuity": "The transform and coefficient extraction specify definite values and require no free sequence parameter.",
+      "quantifiers": "The series and coefficient function are fixed before quantification over the natural recurrence index.",
+      "scope_and_credit": "The first FORMULA item supplies the transform and A000108 reference. Paul Barry is credited for the entry and Mathar for the separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included and is used by a (n - 4) when n = 4. The remaining lags are then positive degrees.",
+      "clause": "rational-series-and-zero-based-index",
+      "conclusion": "Lean evaluates coefficients and polynomial multipliers in ℚ. It casts the index only in scalar positions and retains natural lag indices.",
+      "definitions": "PowerSeries ℚ is the series ring. Nat.castRingHom ℚ maps Catalan coefficients canonically and coeff returns the coefficient of a natural degree.",
+      "dependencies": "The coefficient convention uses only the standard formal series map and coefficient extraction without an analytic convergence hypothesis.",
+      "hypotheses": "The first component of OFFSET 0,2 sets the starting index to zero. Arithmetic over the rationals faithfully represents the integer identity.",
+      "nonvacuity": "The series has a definite coefficient at each natural degree and the recurrence domain is explicitly inhabited by four.",
+      "quantifiers": "The coefficient function is defined at every natural degree. Only the recurrence starts at natural index four.",
+      "scope_and_credit": "Zero indexing is grounded in A157100 OFFSET. The rational realization agrees with the frozen manuscript and fixed proof declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible index is four, with subscripts 4, 3, 2, 1, 0. At smaller indices the fourth lag would be negative.",
+      "clause": "all-natural-indices-from-four",
+      "conclusion": "The identity is required at every admissible n. Lean imposes no upper cutoff or separate existential eventual onset.",
+      "definitions": "Each lag uses natural subtraction, which agrees with ordinary subtraction for every n ≥ 4 and every lag from zero through four.",
+      "dependencies": "The range follows from the printed lags and the first component of OFFSET, with no auxiliary conditions on the sequence.",
+      "hypotheses": "The OEIS text leaves the onset implicit. Offset zero makes n ≥ 4 precisely the requirement that all five subscripts be defined.",
+      "nonvacuity": "The domain contains four and every later natural index independently of the values in the sequence.",
+      "quantifiers": "The implication with premise 4 ≤ n lies inside a universal quantifier over ℕ, covering every natural index from four onward.",
+      "scope_and_credit": "The onset is the maximal well-formed offset-zero interpretation. Mathar’s signed formula contains no explicit bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 lag four uses a_0 and every term keeps its stated sign and coefficient.",
+      "clause": "five-term-equality",
+      "conclusion": "The factors are n+1, -5n+1, 2(2n-1), 2(2n-7) and 2(-2n+7), in that order. The five products sum to zero.",
+      "definitions": "The factors are rational polynomials in the cast index and multiply the same sequence at n, n-1, n-2, n-3 and n-4.",
+      "dependencies": "The equality uses the fixed series and arithmetic over ℚ. The separate Trureturing theorem proves the positive proposition.",
+      "hypotheses": "Every subscript is valid under the stated bound. There is no assumed recurrence or additional condition on initial values.",
+      "nonvacuity": "A definite equality is demanded for every admissible index. A single unequal instance at such an index would refute it.",
+      "quantifiers": "The single universal quantifier requires all five displayed terms in the equality at each natural index at least four.",
+      "scope_and_credit": "The equality is Mathar’s conjecture dated 5 February 2015. The later Trureturing result covers the complete quantified range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5177bc582941c8d20a6db7a7f5858cc298b7bf6cfa51a965b42d20eead16e4fc",
+  "repository": "lean4human/L4H-20261210-151904-5B74-mathar-a157100-five-term-recurrence",
+  "reviewer_operation": "site-review-Mttl5qlgDpPc0P7qnoG_mJd5vI2gwramiHaZu-VcKWw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A157100 conjecture is the single equality in the third FORMULA item. The first FORMULA item fixes the Catalan transform and OFFSET fixes zero-based indexing. The frozen text and Lean preserve the transform, its coefficients, every admissible natural index and all five terms. The nearby binomial sum, Hankel/Somos-4 assertion and A025262 relation are separate assertions outside this conjecture.",
+  "source_digest": "3cd85311913e51ce13916dc47153df14971b70b285d62cbfa779689ecb45b1f8",
+  "target_id": "proposition"
+}
